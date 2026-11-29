@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Network | Health Report</title>
+
+<style>
+    @page {
+        size: A4;
+        margin: 13mm;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #202b36;
+        margin: 0;
+        background: #ffffff;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .report {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    header {
+        border-bottom: 3px solid #183b56;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+    }
+
+    .eyebrow {
+        color: #52758d;
+        font-size: 9px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        color: #183b56;
+        font-size: 25px;
+        margin: 5px 0;
+    }
+
+    .subtitle {
+        color: #62717d;
+        font-size: 11px;
+    }
+
+    h2 {
+        color: #183b56;
+        font-size: 13px;
+        margin: 15px 0 7px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #d9e1e7;
+    }
+
+    p {
+        margin: 4px 0 7px;
+    }
+
+    .summary {
+        background: #eef4f7;
+        border-left: 4px solid #315f7c;
+        padding: 9px 11px;
+        margin-bottom: 10px;
+    }
+
+    .summary strong {
+        color: #183b56;
+    }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin: 10px 0;
+    }
+
+    .metric {
+        border: 1px solid #d9e1e7;
+        padding: 8px;
+        border-radius: 4px;
+    }
+
+    .metric strong {
+        display: block;
+        color: #183b56;
+        font-size: 19px;
+    }
+
+    .metric span {
+        color: #62717d;
+        font-size: 9px;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 6px 0 10px;
+        font-size: 9px;
+    }
+
+    th {
+        background: #183b56;
+        color: white;
+        text-align: left;
+        padding: 6px;
+    }
+
+    td {
+        border-bottom: 1px solid #dce3e8;
+        padding: 5px 6px;
+        vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+        background: #f5f8fa;
+    }
+
+    .priority {
+        border: 1px solid #d7e0e6;
+        border-radius: 4px;
+        padding: 9px 11px;
+        margin-top: 7px;
+    }
+
+    .priority strong {
+        color: #183b56;
+    }
+
+    .caution {
+        color: #79551c;
+        font-weight: bold;
+    }
+
+    .footer {
+        border-top: 1px solid #d9e1e7;
+        margin-top: 13px;
+        padding-top: 7px;
+        color: #62717d;
+        font-size: 8px;
+    }
+
+    @media print {
+        body {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .report {
+            max-width: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="report">
+
+<header>
+    <div class="eyebrow">Aeron Systems | Field Network Review</div>
+    <h1>Weather Network Health Report</h1>
+    <div class="subtitle">
+        Eight community weather stations | 1 March – 11 April 2025
+    </div>
+</header>
+
+<section class="summary">
+    <strong>Overall assessment</strong>
+    <p>
+        The network is usable for a spring climate summary with
+        targeted corrections, exclusions and documented limitations.
+        Do not treat every station or channel as equally reliable.
+        Apply the timestamp correction at S06, remove identified
+        invalid readings and retain uncertain observations with
+        appropriate warnings.
+    </p>
+</section>
+
+<div class="metrics">
+    <div class="metric">
+        <strong>8</strong>
+        <span>Stations assessed</span>
+    </div>
+    <div class="metric">
+        <strong>6 weeks</strong>
+        <span>Observation period</span>
+    </div>
+    <div class="metric">
+        <strong>10 min</strong>
+        <span>Expected logging interval</span>
+    </div>
+    <div class="metric">
+        <strong>10</strong>
+        <span>Flags generated</span>
+    </div>
+</div>
+
+<h2>1. Data suitability and required action</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Station</th>
+            <th>Finding</th>
+            <th>Recommended treatment</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>S01</td>
+            <td>No confirmed data-quality issue identified.</td>
+            <td>Use; routine checks only.</td>
+        </tr>
+        <tr>
+            <td>S02</td>
+            <td>Pressure board replaced without calibration on 21 March.</td>
+            <td>Retain with pressure-channel caution; verify calibration.</td>
+        </tr>
+        <tr>
+            <td>S03</td>
+            <td>Two isolated exact −40°C temperature readings.</td>
+            <td>Exclude the two readings; retain surrounding data.</td>
+        </tr>
+        <tr>
+            <td>S04</td>
+            <td>33.4 mm rainfall burst in three readings after gauge cleaning.</td>
+            <td>Flag the event for review; exclusion is provisional because local rainfall cannot be ruled out.</td>
+        </tr>
+        <tr>
+            <td>S05</td>
+            <td>451 humidity readings exceed 100%; GPS position differs about 20.4 km from listed coordinates.</td>
+            <td>Exclude RH readings above 100%; verify station metadata before location-based analysis.</td>
+        </tr>
+        <tr>
+            <td>S06</td>
+            <td>GPS evidence identifies a six-hour clock offset after the battery replacement.</td>
+            <td>Add six hours to affected timestamps from 24 March; verify logger clock.</td>
+        </tr>
+        <tr>
+            <td>S07</td>
+            <td>Wind speeds decrease after replacement with a different-brand anemometer.</td>
+            <td>Retain with caution; check sensor compatibility and calibration.</td>
+        </tr>
+        <tr>
+            <td>S08</td>
+            <td>144 identical duplicate timestamp groups and a 35-hour-50-minute data gap.</td>
+            <td>Deduplicate identical rows; retain the gap as missing data, without interpolation.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2. Technician visit recommendation</h2>
+
+<div class="priority">
+    <strong>Priority visit: S06 – South Hills Fire Station</strong>
+    <p>
+        The strongest evidence is the agreement between 439 GPS
+        records showing an approximately six-hour offset and the
+        weather timestamp sequence. Adding six hours restores
+        continuous ten-minute intervals.
+    </p>
+    <p><strong>One-hour visit plan:</strong></p>
+    <ol>
+        <li>Check the logger's real-time clock against GPS time.</li>
+        <li>Inspect the clock and backup-battery configuration after the battery replacement.</li>
+        <li>Confirm the logger's UTC setting and verify several new readings against GPS timestamps.</li>
+    </ol>
+    <p>
+        <strong>Why S06 rather than the next priority?</strong>
+        S04 has an uncertain rainfall event affecting only three
+        readings. S06 has a clock issue affecting a much longer
+        period and potentially the alignment of every weather
+        channel. S06 therefore has the greater network-wide
+        timing impact.
+    </p>
+</div>
+
+<h2>3. Important limitations</h2>
+
+<p>
+    The S04 rainfall event may be a real localized storm or water
+    retained in the gauge after cleaning. The S05 coordinate
+    discrepancy requires confirmation from an authoritative station
+    record. S02 pressure and S07 wind measurements need reference
+    checks before being treated as fully calibrated. The S08 outage
+    cannot be reconstructed from absent measurements.
+</p>
+
+<p>
+    These findings support selective use rather than blanket
+    acceptance or rejection. Corrections and exclusions should be
+    recorded before producing the final climate summary.
+</p>
+
+<div class="footer">
+    Prepared from the supplied station records, GPS sentences and
+    volunteer maintenance notes. Findings are evidence-based
+    screening decisions, not a substitute for instrument calibration
+    or field verification.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,pressure_hpa,2025-03-21 11:00,2025-03-21 11:00,Pressure board replaced without calibration,keep,Maintenance records a pressure board replacement around 11:00 without calibration. No obvious abrupt discontinuity was found around that time; verify against a reference instrument.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,Suspicious -40 degree temperature reading,exclude,"An isolated exact -40°C reading is surrounded by normal temperature values, suggesting a sensor error."
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,Suspicious -40 degree temperature reading,exclude,"An isolated exact -40°C reading is surrounded by normal temperature values, suggesting a sensor error."
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,Large isolated rainfall burst after gauge maintenance,exclude,"Recorded 33.4 mm across 3 consecutive readings while other stations recorded no rainfall. Maintenance reports cleaning the rain gauge. Trapped water is possible, although localized rainfall cannot be ruled out."
+S05,rh_pct,2025-03-07 12:10,2025-03-11 00:00,Relative humidity above 100 percent,exclude,Found 451 readings above 100% RH. Values above physical saturation are invalid; readings exactly equal to 100% are retained.
+S05,metadata,,,Station metadata differs from stable GPS position,keep,"983 valid GPS positions are clustered near 39.753951, -104.895690, approximately 20.4 km from the listed coordinates. Verify the official station location before changing metadata."
+S06,timestamp_utc,2025-03-24 10:10,2025-04-11 17:50,Logger clock shifted relative to GPS time,correct,439 GPS records support a -6-hour outer timestamp offset. Add 6 hours to the affected weather timestamps. This restores continuous logger intervals.
+S07,wind_kmh,2025-03-26 00:00,2025-04-11 23:50,Wind sensor replacement requires verification,keep,Anemometer was replaced with a different brand. Wind speeds decreased afterwards; changing weather may also contribute. Verify compatibility and calibration.
+S08,timestamp_utc,2025-04-05 00:00,2025-04-05 23:50,Duplicate timestamps,correct,Found 144 identical duplicate groups and 0 conflicting duplicate groups.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,Missing readings,keep,Expected 214 readings during this gap; no measurements are available to recover.
